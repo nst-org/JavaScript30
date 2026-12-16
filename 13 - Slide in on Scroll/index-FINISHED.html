@@ -44,6 +44,7 @@
   </div>
 
   <script>
+    // Limits how often `func` runs during fast scrolling: `wait` is delay in ms, `immediate` runs once right away.
     function debounce(func, wait = 20, immediate = true) {
       var timeout;
       return function() {
