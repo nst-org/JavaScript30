@@ -63,10 +63,11 @@
     const arrow = document.querySelector('.arrow');
     const speed = document.querySelector('.speed-value');
 
+    // watchPosition requires HTTPS (or localhost); speed and heading are null when unavailable
     navigator.geolocation.watchPosition((data) => {
       console.log(data);
-      speed.textContent = data.coords.speed;
-      arrow.style.transform = `rotate(${data.coords.heading}deg)`;
+      speed.textContent = data.coords.speed ?? 0;
+      arrow.style.transform = `rotate(${data.coords.heading ?? 0}deg)`;
     }, (err) => {
       console.error(err);
     });
